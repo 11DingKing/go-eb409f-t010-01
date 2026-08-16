@@ -221,7 +221,7 @@ func (c *Cabin) removeWaiter(operatorID string) {
 func (c *Cabin) removeWaiterLocked(operatorID string) {
 	for i, w := range c.queue {
 		if w.id == operatorID {
-			c.queue = c.queue[i+1:]
+			c.queue = append(c.queue[:i], c.queue[i+1:]...)
 			return
 		}
 	}
