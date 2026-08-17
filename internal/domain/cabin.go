@@ -221,7 +221,9 @@ func (c *Cabin) removeWaiter(operatorID string) {
 func (c *Cabin) removeWaiterLocked(operatorID string) {
 	for i, w := range c.queue {
 		if w.id == operatorID {
-			c.queue = c.queue[i+1:]
+			// Drop only this waiter, preserving everyone queued before and
+			// after it so the remaining operators keep their FIFO order.
+			c.queue = append(c.queue[:i], c.queue[i+1:]...)
 			return
 		}
 	}
